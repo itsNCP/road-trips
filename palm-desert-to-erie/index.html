@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#7a4f6d">
+<title>Palm Desert → Erie · Dec 22–23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terracotta:#c1694f;
+    --plum:#7a4f6d;
+    --teal:#78c8b4;
+    --olive:#7d8c5c;
+    --cream:#f8f3ec;
+    --navy:#1e2a3a;
+    --ink:#2c2620;
+    --muted:#6f665c;
+    --line:#e4dbcf;
+    --card:#ffffff;
+    --desc:#4a423a;
+    --heatbg:#fdf0e9;
+    --calloutbg:#f1f3e9;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --cream:#17191d;
+      --ink:#ece6dc;
+      --muted:#a39a8e;
+      --line:#343a43;
+      --card:#21252b;
+      --desc:#cfc7bb;
+      --heatbg:#33231d;
+      --calloutbg:#252a20;
+      --olive:#a3b37f;
+      --terracotta:#dd8469;
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font:16px/1.55 "Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    padding-bottom:64px;
+    -webkit-text-size-adjust:100%;
+  }
+  header{
+    background:var(--plum);
+    color:#fff;
+    padding:calc(env(safe-area-inset-top) + 20px) 18px 18px;
+  }
+  header h1{margin:0;font-size:23px;line-height:1.25;letter-spacing:-.2px;}
+  header .sub{margin-top:6px;font-size:14px;opacity:.85;}
+
+  nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;
+    background:var(--navy);
+    box-shadow:0 2px 10px rgba(0,0,0,.18);
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  nav button{
+    flex:1 0 auto;
+    min-height:56px;
+    padding:0 16px;
+    background:none;border:0;
+    color:#a9b4c2;
+    font:inherit;font-size:14px;font-weight:700;
+    letter-spacing:.3px;
+    touch-action:manipulation;
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+  }
+  nav button.on{color:#fff;border-bottom-color:var(--teal);}
+
+  main{padding:16px 14px 0;}
+  .panel{display:none;}
+  .panel.on{display:block;}
+
+  .day{
+    margin:26px 0 14px;
+    padding:10px 14px;
+    background:var(--plum);
+    color:#fff;
+    border-radius:10px;
+    font-family:var(--mono);
+    font-size:13px;font-weight:700;
+    letter-spacing:.8px;text-transform:uppercase;
+  }
+  .day:first-child{margin-top:0;}
+
+  .heat{
+    background:var(--heatbg);
+    border:1px solid var(--terracotta);
+    border-left:5px solid var(--terracotta);
+    border-radius:10px;
+    padding:13px 14px;
+    margin-bottom:18px;
+  }
+  .heat .label{color:var(--terracotta);display:block;margin-bottom:4px;font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;}
+  .heat p{margin:0;font-size:14.5px;}
+  .heat p + p{margin-top:8px;}
+  .heat ul{margin:8px 0 0;padding-left:18px;font-size:14.5px;}
+  .heat li{margin-bottom:5px;}
+  .heat a{color:inherit;font-weight:700;}
+
+  .town{margin-bottom:26px;}
+  .town > h2{margin:0 0 4px;font-size:19px;letter-spacing:-.2px;}
+  .town > .tz{margin:0 0 12px;font-family:var(--mono);font-size:12px;color:var(--muted);}
+
+  details{
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--card);
+    margin-bottom:10px;
+    overflow:hidden;
+  }
+  details[open]{box-shadow:0 1px 6px rgba(0,0,0,.05);}
+  summary{
+    min-height:56px;
+    display:flex;align-items:center;gap:10px;
+    padding:10px 14px;
+    font-weight:700;font-size:15.5px;
+    cursor:pointer;
+    touch-action:manipulation;
+    list-style:none;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary .chev{margin-left:auto;color:var(--muted);font-size:13px;transition:transform .18s;}
+  details[open] summary .chev{transform:rotate(90deg);}
+  .body{padding:0 14px 14px;}
+
+  .tag{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:10.5px;font-weight:700;
+    letter-spacing:.7px;text-transform:uppercase;
+    padding:3px 7px;border-radius:5px;
+    color:#fff;
+    flex:none;
+  }
+  .t-dog{background:#7d8c5c;}
+  .t-coffee{background:#c1694f;}
+  .t-food{background:#c1694f;}
+  .t-note{background:#7a4f6d;}
+  .t-hotel{background:#7a4f6d;}
+  .t-shop{background:#7a4f6d;}
+  .t-sight{background:#78c8b4;color:#12332b;}
+  .t-seat{background:#1e2a3a;}
+  .t-move{background:#78c8b4;color:#12332b;}
+  .t-stretch{background:#7d8c5c;}
+  .t-weights{background:#c1694f;}
+  .t-massage{background:#7a4f6d;}
+  .t-watch{background:#c1694f;}
+
+  .card{
+    border:1px solid var(--line);
+    border-left-width:5px;
+    border-radius:10px;
+    padding:12px 13px;
+    margin-bottom:10px;
+    background:var(--card);
+  }
+  .card.charger{background:#1e2a3a;border-color:#78c8b4;color:#e8eef3;}
+  .card.charger .name{color:#fff;}
+  .card.charger .meta{color:#78c8b4;}
+  .card.charger .desc{color:#c3ceda;}
+  .card.charger .flag{color:#f0a58c;}
+  .card.dog{border-left-color:var(--olive);}
+  .card.coffee,.card.food{border-left-color:var(--terracotta);}
+  .card.hotel{border-left-color:var(--plum);}
+  .card.closed{opacity:.55;border-left-color:var(--muted);}
+  .card.shop{border-left-color:var(--plum);}
+  .card.sight{border-left-color:var(--teal);}
+  .card.seat{border-left-color:#1e2a3a;}
+  .card.move{border-left-color:var(--teal);}
+  .card.stretch{border-left-color:var(--olive);}
+  .card.weights{border-left-color:var(--terracotta);}
+  .card.massage{border-left-color:var(--plum);}
+  .dose{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink);background:var(--calloutbg);padding:3px 9px;border-radius:20px;}
+
+  .name{font-weight:700;font-size:16px;margin:0 0 3px;}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--olive);font-weight:500;margin:0 0 5px;}
+  .hours{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0 0 6px;}
+  .hours strong{color:var(--ink);}
+  .desc{font-size:14.5px;margin:0 0 10px;color:var(--desc);}
+  .flag{font-size:13.5px;margin:0 0 10px;color:var(--terracotta);font-weight:700;}
+  .star{color:var(--terracotta);font-weight:700;}
+
+  a.map{
+    display:flex;align-items:center;justify-content:center;
+    min-height:44px;
+    border-radius:8px;
+    background:#78c8b4;
+    color:#12332b;
+    font-weight:700;font-size:14px;
+    text-decoration:none;
+    touch-action:manipulation;
+  }
+
+  .callout{
+    background:var(--calloutbg);
+    border:1px solid var(--olive);
+    border-radius:10px;
+    padding:12px 13px;
+    margin-bottom:16px;
+    font-size:14.5px;
+  }
+  .callout .label{color:var(--olive);font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.6px;text-transform:uppercase;display:block;margin-bottom:4px;}
+  .callout ul{margin:8px 0 0;padding-left:18px;}
+  .callout li{margin-bottom:5px;}
+  .callout a{color:inherit;font-weight:700;}
+  .callout a.map{color:#12332b;margin-top:10px;}
+
+  .skip{
+    font-size:13.5px;color:var(--muted);
+    padding:10px 12px;
+    border:1px dashed var(--line);
+    border-radius:9px;
+    margin-bottom:10px;
+  }
+  .skip b{color:var(--ink);}
+
+  .wx{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;margin-top:8px;}
+  .wx th,.wx td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top;}
+  .wx th{color:var(--muted);font-weight:700;}
+
+  footer{
+    padding:22px 16px calc(env(safe-area-inset-bottom) + 26px);
+    text-align:center;font-size:13px;color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Palm Desert → Erie</h1>
+  <div class="sub">Tue Dec 22 – Wed Dec 23 · I‑15 → I‑70 · overnight Green River</div>
+</header>
+
+<nav>
+  <button class="on" data-p="route">Route</button>
+  <button data-p="dogs">Dog Walks</button>
+  <button data-p="food">Coffee &amp; Food</button>
+  <button data-p="sleep">Overnight</button>
+  <button data-p="stretch">Stretch</button>
+</nav>
+
+<main>
+
+<!-- ================= ROUTE ================= -->
+<section class="panel on" id="route">
+
+  <div class="heat">
+    <span class="label">Cold and wind</span>
+    <p>NWS forecasts issued Mon Dec 21, late morning. A storm clears the mountains Tuesday. Wednesday is dry or mostly dry, but very cold on the passes.</p>
+    <table class="wx">
+      <tr><th>Place</th><th>Tue</th><th>Wed</th></tr>
+      <tr><td>St. George</td><td>46° · partly cloudy</td><td>—</td></tr>
+      <tr><td>Richfield</td><td>26° · snow likely 11–5, under ½"</td><td>23° · mostly sunny</td></tr>
+      <tr><td>Fremont Jct (I‑70)</td><td>21° · gusts 47–50 · snow chance into the evening</td><td>18° · sunny, gusts 43</td></tr>
+      <tr><td>Green River</td><td>41° · mostly sunny · night 12°</td><td>37° · sunny</td></tr>
+      <tr><td>Fruita</td><td>night 8°</td><td>30° · sunny</td></tr>
+      <tr><td>Vail Pass</td><td>—</td><td>high near −2° · slight chance snow</td></tr>
+      <tr><td>Frisco</td><td>1–2" snow</td><td>6° · 40% snow · gusts 38</td></tr>
+      <tr><td>Erie</td><td>—</td><td>28° · mostly sunny, breezy</td></tr>
+    </table>
+  </div>
+
+  <div class="callout">
+    <span class="label">Recheck before leaving</span>
+    Tonight and again tomorrow morning. Check UDOT once more at the Richfield stop.
+    <ul>
+      <li><a href="https://www.udottraffic.utah.gov">UDOT Traffic</a>: Utah I‑15 and I‑70, Salina to Green River</li>
+      <li><a href="https://www.cotrip.org">COtrip</a>: Colorado I‑70, Vail Pass, Eisenhower Tunnel</li>
+      <li><a href="https://www.weather.gov">weather.gov</a>: alerts by location</li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <span class="label">Cold-weather notes</span>
+    <ul>
+      <li>Your ABRP plan targets 20% arrival everywhere. Navigate to each Supercharger in the car so the battery preconditions.</li>
+      <li>Overnight lows of 8–12° will cut range by morning. Charge before leaving Green River.</li>
+      <li>Wipe the dog's paws after walks on treated pavement.</li>
+    </ul>
+  </div>
+
+  <div class="day">Day 1 · Tuesday · Palm Desert → Green River · 686 mi</div>
+
+  <div class="callout">
+    <span class="label">Your ABRP plan</span>
+    Leave 7:00 AM. Seven charging stops, arrive Green River 8:04 PM Mountain. Times below are from your plan and are local to each stop. Sunset is about 5:10 PM in Beaver, so everything after Beaver is in the dark.
+    <a class="map" href="https://www.google.com/maps/dir/Palm+Desert,+CA/Barstow,+CA/Baker,+CA/North+Las+Vegas,+NV/Washington,+UT/Beaver,+UT/Richfield,+UT/Green+River,+UT">Day 1 route in Maps</a>
+  </div>
+
+  <div class="town">
+    <h2>1 · Barstow, CA</h2>
+    <p class="tz">Plan: arrive 9:07 AM · leave 9:17 AM · 7 min charge · Pacific</p>
+
+    <div class="card charger">
+      <p class="name">Barstow Supercharger, 1540 E Main St</p>
+      <p class="meta">Planned stop · 16 stalls, 500 kW · very new, 1 review</p>
+      <p class="desc">Right beside the big 120-stall site at 1503 E Main (4.4, 152 reviews), which reviewers describe as shaded, with portable restrooms. If the new one has problems, use that one.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+1540+E+Main+St+Barstow+CA">Open in Maps</a>
+    </div>
+
+    <div class="skip"><b>Seven minutes, so a relief break only.</b> The nearest grass, Lillian Park, is 1.1 miles away and has only 3 reviews.</div>
+
+    <details>
+      <summary><span class="tag t-coffee">Coffee</span> If you want an independent cup <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card coffee">
+          <p class="name">Crave Kaffee Haus</p>
+          <p class="meta">4.6 · 166 reviews · 201 N 1st Ave · ~1.8 mi west</p>
+          <p class="hours"><strong>7:00 AM – 2:00 PM</strong> Tuesday</p>
+          <p class="desc">Women-owned, local. Specialty espresso and pastries. Counter service.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Crave+Kaffee+Haus+Barstow+CA">Open in Maps</a>
+        </div>
+        <div class="card food">
+          <p class="name">Roy's Cafe</p>
+          <p class="meta">4.4 · 1,204 reviews · 413 E Main St · ~1.1 mi west</p>
+          <p class="hours"><strong>7:00 AM – 9:00 PM</strong> daily</p>
+          <p class="desc">Route 66–style diner with a drive-through.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Roys+Cafe+413+E+Main+St+Barstow+CA">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>2 · Baker, CA</h2>
+    <p class="tz">Plan: arrive 10:10 AM · leave 10:32 AM · 18 min charge · Pacific</p>
+
+    <div class="card charger">
+      <p class="name">Baker Supercharger, Mojave Pointe Rd</p>
+      <p class="meta">Planned stop · 56383 Mojave Pointe Rd · 40 stalls, 325 kW · 4.4</p>
+      <p class="desc">New V4 site, shaded. A reviewer mentions a Mexican food spot right beside the chargers (I couldn't find its listing).</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+56383+Mojave+Pointe+Rd+Baker+CA">Open in Maps</a>
+    </div>
+    <div class="skip"><b>No park found.</b> Relief break at the lot.</div>
+
+    <details open>
+      <summary><span class="tag t-shop">Shop</span> Roadside classic, ~0.2 mi <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card shop">
+          <p class="name">Alien Fresh Jerky <span class="star">★</span></p>
+          <p class="meta">4.5 · 6,046 reviews · 72302 Baker Blvd · ~0.2 mi from the charger</p>
+          <p class="hours"><strong>9:00 AM – 7:00 PM</strong> Tuesday</p>
+          <p class="desc">Alien-themed jerky, hot sauce and joke souvenirs in a building reviewers call a fun photo stop. Independent.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Alien+Fresh+Jerky+Baker+CA">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="tag t-sight">Sight</span> World's Tallest Thermometer, ~0.4 mi <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card sight">
+          <p class="name">The World's Tallest Thermometer</p>
+          <p class="meta">4.4 · 2,085 reviews · 72157 Baker Blvd</p>
+          <p class="flag">The gift shop is closed Tuesdays. The 134-ft sign itself is visible from the road and the lot for a photo.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Worlds+Tallest+Thermometer+Baker+CA">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>3 · North Las Vegas, NV — lunch</h2>
+    <p class="tz">Plan: arrive 11:52 AM · leave 12:27 PM · 31 min charge · Pacific</p>
+
+    <div class="card charger">
+      <p class="name">North Las Vegas Supercharger, E Lake Mead Blvd</p>
+      <p class="meta">Planned stop · 24 stalls, 325 kW · 4.3</p>
+      <p class="flag">No good dog walk. Reviews of the closest parks describe encampments, trash or safety problems.</p>
+      <p class="desc">Next to a casino.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+E+Lake+Mead+Blvd+North+Las+Vegas+NV">Open in Maps</a>
+    </div>
+
+    <details open>
+      <summary><span class="tag t-note">Swap</span> Charger with a real walk, ~3 mi further <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card charger">
+          <p class="name">North Las Vegas Supercharger, E Craig Rd</p>
+          <p class="meta">2575 E Craig Rd · 12 stalls, 250 kW · 4.7</p>
+          <p class="desc">Reviewers report no wait.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+2575+E+Craig+Rd+North+Las+Vegas+NV">Open in Maps</a>
+        </div>
+        <div class="card dog">
+          <p class="name">Craig Ranch Regional Park <span class="star">★</span></p>
+          <p class="meta">4.6 · 7,370 reviews · 628 W Craig Rd · ~1.9 mi west of the Craig Rd charger</p>
+          <p class="hours"><strong>5:00 AM – 11:00 PM</strong> daily</p>
+          <p class="desc">Very large park with lawns, a duck pond and walking paths. It has a dog park, but the rest of it is a regular park.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Craig+Ranch+Regional+Park+North+Las+Vegas+NV">Open in Maps</a>
+        </div>
+        <div class="skip"><b>About the swap:</b> it adds about 10 minutes of driving plus the walk. You'd arrive at 20%, so the extra 3 miles still fit.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>On the way · Virgin River Gorge, AZ</h2>
+    <p class="tz">Between Mesquite and St. George · about 2:30 PM Mountain · daylight</p>
+    <div class="card sight">
+      <p class="name">Virgin River Gorge <span class="star">★</span></p>
+      <p class="meta">4.9 · I‑15 runs through it · no stop needed</p>
+      <p class="desc">A deep, narrow canyon cut that reviewers rank among the most scenic interstate drives in the country. Watch your speed: the limit drops to 55 mph at the ends, and the curves are tight.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Virgin+River+Gorge+Arizona">Open in Maps</a>
+    </div>
+  </div>
+
+  <div class="town">
+    <h2>4 · Washington, UT — last daylight stop</h2>
+    <p class="tz">Plan: arrive 3:05 PM · leave 3:36 PM · 28 min charge · Mountain (clocks jump ahead an hour) · 46°</p>
+
+    <div class="callout">
+      <span class="label">Make this the big stop</span>
+      This is the last walk in daylight and the last good food before Green River. Eat dinner here or pick something up to go.
+    </div>
+
+    <div class="card charger">
+      <p class="name">Washington Supercharger, Red Cliffs Dr</p>
+      <p class="meta">Planned stop · 956 W Red Cliffs Dr · 4.4</p>
+      <p class="desc">Behind Costa Vida.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+956+W+Red+Cliffs+Dr+Washington+UT">Open in Maps</a>
+    </div>
+
+    <details open>
+      <summary><span class="tag t-dog">Dog</span> Walk, 0.7 mi from the charger <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card dog">
+          <p class="name">Nisson Park <span class="star">★</span></p>
+          <p class="meta">4.5 · 515 reviews · 30 S 200 W, Washington</p>
+          <p class="hours"><strong>6:00 AM – 10:00 PM</strong> daily</p>
+          <p class="desc">Mature shade trees, a small stream, an open field and walking trails, plus clean restrooms. Dogs allowed.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Nisson+Park+Washington+UT">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="tag t-food">Food</span> Within a few blocks of the charger <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card food">
+          <p class="name">Cupbop — Korean BBQ in a Cup <span class="star">★</span></p>
+          <p class="meta">4.8 · 3,210 reviews · 875 W Red Cliffs Dr · 0.2 mi</p>
+          <p class="hours"><strong>10:30 AM – 9:00 PM</strong> Tuesday</p>
+          <p class="desc">Rice and noodle bowls with adjustable spice. Only a few tables, but it travels well.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Cupbop+875+W+Red+Cliffs+Dr+Washington+UT">Open in Maps</a>
+        </div>
+        <div class="card food">
+          <p class="name">Costa Vida Fresh Mexican Grill</p>
+          <p class="meta">4.1 · 1,403 reviews · 944 W Red Cliffs Dr · in front of the charger</p>
+          <p class="hours"><strong>10:30 AM – 9:00 PM</strong> Tuesday</p>
+          <p class="desc">Baja-style burritos and salads. Drive-through, and the patio allows dogs.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Costa+Vida+944+W+Red+Cliffs+Dr+Washington+UT">Open in Maps</a>
+        </div>
+        <div class="card food closed">
+          <p class="name">Korea Picnic</p>
+          <p class="hours"><strong>Closed 3:00–4:30 PM</strong> on Tuesdays, which is exactly when you're there. 5.0 rating, 0.4 mi.</p>
+        </div>
+        <div class="skip"><b>Coffee:</b> Starbucks at 880 W Red Cliffs Dr, next door, open until 9 PM, dog-friendly patio. Ernie's French Bakery is closed Tuesdays.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="tag t-shop">Shop</span> Boutiques and souvenirs, ~2 mi <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="skip"><b>A short drive, not walkable.</b> Worth it only if you extend the stop. The Shoppes at Zion (250 Red Cliffs Dr, St. George) is an outdoor center that mixes chains with independent shops.</div>
+        <div class="card shop">
+          <p class="name">Social District Boutique &amp; Bistro</p>
+          <p class="meta">4.8 · 110 reviews · 250 Red Cliffs Dr #26A</p>
+          <p class="hours"><strong>11:00 AM – 9:00 PM</strong> Tuesday</p>
+          <p class="desc">Women's clothing, jewelry and gifts that reviewers say they couldn't find elsewhere locally. It also has a small bistro.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Social+District+Boutique+St+George+UT">Open in Maps</a>
+        </div>
+        <div class="card shop">
+          <p class="name">FR3NZY</p>
+          <p class="meta">4.5 · 112 reviews · 250 Red Cliffs Dr #19</p>
+          <p class="hours"><strong>10:00 AM – 8:00 PM</strong> Tuesday</p>
+          <p class="desc">Candy, taffy, novelty gifts and vintage odds and ends.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=FR3NZY+St+George+UT">Open in Maps</a>
+        </div>
+        <div class="skip">A reviewer of the center also mentions a western-wear store there with turquoise and souvenirs, but I couldn't find its listing.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>5 · Beaver, UT</h2>
+    <p class="tz">Plan: arrive 4:50 PM · leave 5:05 PM · 12 min charge · Mountain · sunset ~5:10</p>
+
+    <div class="card charger">
+      <p class="name">Beaver Supercharger, 525 W</p>
+      <p class="meta">Planned stop · 1780 S 525 W · 4.7</p>
+      <p class="desc">Clean site with lots of stalls and a restroom.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+1780+S+525+W+Beaver+UT">Open in Maps</a>
+    </div>
+
+    <div class="card coffee">
+      <p class="name">Beans &amp; Brews Coffee House</p>
+      <p class="meta">4.4 · 1816 S 525 W · inside the ring of chargers</p>
+      <p class="hours"><strong>6:00 AM – 6:00 PM</strong> Tuesday</p>
+      <p class="desc">Regional chain with a drive-through. Dogs welcome outside.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Beans+and+Brews+1816+S+525+W+Beaver+UT">Open in Maps</a>
+    </div>
+  </div>
+
+  <div class="town">
+    <h2>6 · Richfield, UT — decision point</h2>
+    <p class="tz">Plan: arrive 5:54 PM · leave 6:30 PM · 32 min charge to 84% · Mountain · dark</p>
+
+    <div class="heat">
+      <span class="label">Go or stay</span>
+      <p>The next 100+ miles, from Salina to Green River, have no services. NWS forecasts northwest wind gusting 47–50 mph at Fremont Junction (6,804 ft) Tuesday evening, wind chill to −13°, and a chance of snow before 8 PM. Snow is likely in Richfield 11 AM–5 PM, under half an inch.</p>
+      <p><b>Keep going</b> if UDOT shows I‑70 dry or wet and no wind or blowing-snow warnings. <b>Stay</b> in Richfield or Salina if it shows snow-packed road, blowing snow, or a closure. Hotels are in the Overnight tab.</p>
+    </div>
+
+    <div class="callout">
+      <span class="label">Which Richfield charger</span>
+      Your plan just says "Richfield, UT". Your other ABRP plans for this trip used the south site, so the guide assumes it.
+    </div>
+
+    <div class="card charger">
+      <p class="name">Richfield Supercharger, South (Phillips 66)</p>
+      <p class="meta">1050 W 1250 S · 16 stalls, 250 kW · 4.8</p>
+      <p class="desc">Restroom inside the Phillips 66. Wendy's shares the lot (open until midnight Tuesday). Fairfield by Marriott, which takes dogs, is next door.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+1050+W+1250+S+Richfield+UT">Open in Maps</a>
+    </div>
+
+    <div class="skip"><b>No park walk after dark.</b> Centennial Park, the one with grass and a fenced dog run, is open dawn to dusk. Lion's Park has a no-pets sign. Rotary Park's dog rules conflict between sources. Use the lot.</div>
+
+    <details>
+      <summary><span class="tag t-note">Swap</span> North charger, 4 stalls <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card charger">
+          <p class="name">Richfield Supercharger, North</p>
+          <p class="meta">20 W 1400 N, at the Holiday Inn Express · 4 stalls, 150 kW · 4.2</p>
+          <p class="flag">Slower, and reviewers say it gets busy because it's the last stop before Green River.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+20+W+1400+N+Richfield+UT">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="tag t-sight">Sight</span> If you stay: San Rafael Swell in daylight <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card sight">
+          <p class="name">Spotted Wolf Canyon View Area</p>
+          <p class="meta">4.9 · 281 reviews · on I‑70, about 20 mi west of Green River · open 24 hours</p>
+          <p class="desc">A pull-off right on the interstate with wide views over the San Rafael Swell. Tonight you'd pass it in the dark. If you sleep in Richfield or Salina, you cross it Wednesday morning in daylight.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Spotted+Wolf+Canyon+View+Area+Utah">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>7 · Green River, UT — overnight</h2>
+    <p class="tz">Plan: arrive 8:04 PM with 20% · Mountain · Tue night low 12°</p>
+
+    <div class="callout">
+      <span class="label">Two chargers on E Main</span>
+      Your plan says "Main St". Both Green River sites are on E Main St, 0.4 mi apart. The museum site is next to First Choice Inn and Tamarisk.
+    </div>
+
+    <div class="card charger">
+      <p class="name">Green River Supercharger, Museum</p>
+      <p class="meta">1765 E Main St · 8 stalls, 150 kW · 4.4</p>
+      <p class="desc">On the river, next to a park and a river trail. Slower, but it's next door to the hotel and dinner.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+1765+E+Main+St+Green+River+UT">Open in Maps</a>
+    </div>
+
+    <div class="card charger">
+      <p class="name">Green River Supercharger, 1185 E Main</p>
+      <p class="meta">16 stalls, 325 kW · 4.1</p>
+      <p class="flag">Truck-stop setting with gravel, no grass, and recent reports of occasional station problems. Fastest option for the morning charge.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+1185+E+Main+St+Green+River+UT">Open in Maps</a>
+    </div>
+
+    <details open>
+      <summary><span class="tag t-food">Food</span> Dinner on arrival <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card food">
+          <p class="name">Tamarisk Restaurant <span class="star">★</span></p>
+          <p class="meta">4.5 · 4,879 reviews · 1710 E Main St · across from the museum charger</p>
+          <p class="hours"><strong>7:00 AM – 9:00 PM</strong> daily</p>
+          <p class="desc">American comfort food with river views. Takeout available. Dogs allowed outside, but expect 12° by evening. You have about an hour before closing.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tamarisk+Restaurant+Green+River+UT">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="day">Day 2 · Wednesday · Green River → Erie · ~359 mi</div>
+
+  <div class="callout">
+    <span class="label">Times are estimates</span>
+    Based on an 8:00 AM start and your plan's drive and charge times. The plan runs straight through the night, so I re-timed it. Erie ~2:15 PM. Vail Pass and the Eisenhower Tunnel come around 12–1 PM, in daylight.
+    <a class="map" href="https://www.google.com/maps/dir/Green+River,+UT/Fruita,+CO/Parachute,+CO/Edwards,+CO/Frisco,+CO/Erie,+CO+80516">Day 2 route in Maps</a>
+  </div>
+
+  <div class="callout">
+    <span class="label">Wednesday on I‑70</span>
+    <ul>
+      <li>Colorado's traction law covers I‑70 between Dotsero and Morrison from September through May. AWD with adequate tread meets it.</li>
+      <li>Vail Pass high near −2°. Frisco 6°, 40% chance of snow, gusts to 38 mph.</li>
+      <li>Check COtrip before leaving Edwards.</li>
+    </ul>
+  </div>
+
+  <div class="town">
+    <h2>Green River, morning</h2>
+    <p class="tz">Mountain · Wed sunny, 37°</p>
+
+    <div class="skip"><b>Charge up before leaving.</b> You arrived at 20%, and the overnight low is 12°. Charging high here also makes the Fruita stop optional.</div>
+
+    <details open>
+      <summary><span class="tag t-dog">Dog</span> Morning walk <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card dog">
+          <p class="name">Green River State Park <span class="star">★</span></p>
+          <p class="meta">4.3 · 1,028 reviews · 550 Green River Blvd</p>
+          <p class="hours"><strong>6:00 AM – 10:00 PM</strong> · $7 entry</p>
+          <p class="desc">Large grassy areas under mature trees, right on the river. Dogs allowed.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Green+River+State+Park+Green+River+UT">Open in Maps</a>
+        </div>
+        <div class="skip"><b>Free option:</b> the park and river trail beside the museum charger.</div>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="tag t-coffee">Coffee</span> Breakfast <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card coffee">
+          <p class="name">Green River Coffee Co</p>
+          <p class="meta">4.1 · 599 reviews · 25 E Main St</p>
+          <p class="flag">No hours listed. Call ahead: (435) 564-3411.</p>
+          <p class="desc">Coffee roasted in-house and breakfast burritos. Fireplace seating. Dog-friendly. Also sells gems and rocks, which makes it the souvenir stop here.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Green+River+Coffee+Co+Green+River+UT">Open in Maps</a>
+        </div>
+        <div class="skip"><b>Tamarisk</b> opens at 7:00 AM for a sit-down breakfast or takeout.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>1 · Fruita, CO</h2>
+    <p class="tz">Est. ~9:10 AM · 10 min charge · Wed sunny, 30°</p>
+
+    <div class="card charger">
+      <p class="name">IONNA Rechargery, Kokopelli Blvd</p>
+      <p class="meta">Planned stop · 585 Kokopelli Blvd · 4.9 · 12 chargers, up to 400 kW</p>
+      <p class="desc">Has NACS cables, so it works with your Model Y. Reviewers say it uses Plug &amp; Charge with no app. Well lit and clean, with an area for dogs. Fast food with restrooms next door.</p>
+      <p class="flag">Confirm Plug &amp; Charge works with your Tesla account before relying on it. If not, charge high in Green River and skip this stop.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=IONNA+585+Kokopelli+Blvd+Fruita+CO">Open in Maps</a>
+    </div>
+
+    <details open>
+      <summary><span class="tag t-dog">Dog</span> Walk, 0.2 mi from the charger <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card dog">
+          <p class="name">Colorado Riverfront Trail, Fruita Trailhead</p>
+          <p class="meta">4.4 · 0.2 mi · paved, accessible</p>
+          <p class="desc">Dogs allowed. Connects to James M. Robb – Colorado River State Park (4.5, open 5 AM – 10 PM), which has shaded paths along the lakes and river.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Colorado+Riverfront+Trail+Fruita+Trailhead">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="tag t-coffee">Coffee</span> Downtown Fruita, ~0.6 mi <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card coffee">
+          <p class="name">Aspen Street Coffee <span class="star">★</span></p>
+          <p class="meta">4.6 · 364 reviews · 136 E Aspen Ave</p>
+          <p class="hours"><strong>7:00 AM – 2:00 PM</strong> Wednesday</p>
+          <p class="desc">Veteran-owned and independent. House-made breakfast sandwiches and burritos. Dog-friendly patio.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Aspen+Street+Coffee+Fruita+CO">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="tag t-shop">Shop</span> Downtown Fruita, next to the coffee <span class="chev">›</span></summary>
+      <div class="body">
+        <p class="flag">These open at 10 AM or later, after you'd usually leave. Worth it only if you take your coffee slowly or start the day later.</p>
+        <div class="card shop">
+          <p class="name">Designs with Altitude <span class="star">★</span></p>
+          <p class="meta">5.0 · 119 E Aspen Ave · across from Aspen Street Coffee</p>
+          <p class="hours"><strong>10:00 AM – 5:00 PM</strong> Wednesday</p>
+          <p class="desc">Women-owned souvenir shop that prints its own Colorado apparel. Also mugs, stickers, jewelry and postcards.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Designs+with+Altitude+Fruita+CO">Open in Maps</a>
+        </div>
+        <div class="card shop">
+          <p class="name">FARM · Fruita Arts Recreation Marketplace</p>
+          <p class="meta">4.9 · 160 S Park Square</p>
+          <p class="hours"><strong>10:00 AM – 4:00 PM</strong> Wednesday · individual studios set their own hours</p>
+          <p class="desc">Local artists' studios and small gift shops under one roof.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=FARM+Fruita+Arts+Recreation+Marketplace">Open in Maps</a>
+        </div>
+        <div class="skip"><b>The Vintage Common</b> (vintage and handmade goods) opens at noon on Wednesdays, so it's too late for this stop.</div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="tag t-note">Swap</span> If you'd rather use a Supercharger <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card charger">
+          <p class="name">Grand Junction Supercharger, Patterson Rd</p>
+          <p class="meta">2699 Patterson Rd · 325 kW · 4.2</p>
+          <p class="desc">About 10–12 miles past Fruita, off I‑70 at Horizon Dr.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+2699+Patterson+Rd+Grand+Junction+CO">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>2 · Parachute, CO</h2>
+    <p class="tz">Est. ~10:10 AM · 22 min charge</p>
+
+    <div class="card charger">
+      <p class="name">Parachute Supercharger</p>
+      <p class="meta">Planned stop · Cardinal Way, at the travel center · 12 stalls, 250 kW · 4.5</p>
+      <p class="desc">Big lot with a store and restroom.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+Cardinal+Way+Parachute+CO">Open in Maps</a>
+    </div>
+
+    <details>
+      <summary><span class="tag t-dog">Dog</span> Dog park at a rest stop, 1.7 mi <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card dog">
+          <p class="name">Parachute Dog Park</p>
+          <p class="meta">4.0 · 22 reviews · 200 Co Rd 215 · open 24 hours</p>
+          <p class="desc">An off-leash dog park at the end of a rest stop. The only walk found near this charger.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Parachute+Dog+Park+Parachute+CO">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+
+    <div class="skip"><b>Better walk ahead:</b> Grizzly Creek Rest Area in Glenwood Canyon, about 45–50 miles east. See the next section.</div>
+  </div>
+
+  <div class="town">
+    <h2>On the way · Glenwood Canyon</h2>
+    <p class="tz">I‑70 between Glenwood Springs and Dotsero · rest areas are right off the interstate</p>
+    <div class="card sight">
+      <p class="name">Grizzly Creek Rest Area <span class="star">★</span></p>
+      <p class="meta">4.8 · 2,754 reviews · open 24 hours · no charger</p>
+      <p class="desc">Riverfront rest area in the canyon, with trails, clean restrooms and history panels on how I‑70 was built through the canyon. A good dog walk too.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Grizzly+Creek+Rest+Area+Glenwood+Springs+CO">Open in Maps</a>
+    </div>
+    <details>
+      <summary><span class="tag t-sight">Sight</span> Two more canyon rest areas <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card sight">
+          <p class="name">No Name Rest Area</p>
+          <p class="meta">4.6 · 623 reviews · just before Grizzly Creek · open 24 hours</p>
+          <p class="desc">River and canyon views, paved paths and a lookout with mounted binoculars. Reviewers mention walking their dogs here.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=No+Name+Rest+Area+Glenwood+Canyon+CO">Open in Maps</a>
+        </div>
+        <div class="card sight">
+          <p class="name">Hanging Lake Rest Area</p>
+          <p class="meta">4.6 · 256 reviews · after Grizzly Creek</p>
+          <p class="desc">Restrooms and canyon views. The trail up to Hanging Lake is a separate, strenuous hike, so skip it for this trip.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Hanging+Lake+Rest+Area+Glenwood+Canyon+CO">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>3 · Edwards, CO — early lunch</h2>
+    <p class="tz">Est. ~11:50 AM · 7 min charge · before Vail Pass</p>
+
+    <div class="card charger">
+      <p class="name">Edwards Supercharger</p>
+      <p class="meta">Planned stop · 434 Edwards Access Rd · 12 stalls, 250 kW · 4.7</p>
+      <p class="desc">Clean, with a restroom and window squeegees. Wendy's at the site. Reviewers say the parking lot is a little awkward.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+434+Edwards+Access+Rd+Edwards+CO">Open in Maps</a>
+    </div>
+
+    <details open>
+      <summary><span class="tag t-dog">Dog</span> River walk, ~0.5 mi <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card dog">
+          <p class="name">Riverwalk at Edwards</p>
+          <p class="meta">4.6 · 393 reviews · 280 Main St</p>
+          <p class="hours"><strong>9:00 AM – 5:00 PM</strong> (shops)</p>
+          <p class="desc">Shopping plaza with a path along the Eagle River. Reviewers describe it as a good road-trip leg stretch. Dog rules aren't mentioned.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Riverwalk+at+Edwards+CO">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="tag t-food">Food</span> Coffee &amp; lunch, ~0.5 mi <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card coffee">
+          <p class="name">Hovey &amp; Harrison <span class="star">★</span></p>
+          <p class="meta">4.6 · 439 reviews · 56 Edwards Village Blvd</p>
+          <p class="hours"><strong>8:00 AM – 3:00 PM</strong> Wednesday</p>
+          <p class="desc">Café and bakery with locally sourced food. Bread baked daily, cappuccino, sandwiches. Reviewers say service is fast.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Hovey+and+Harrison+Edwards+CO">Open in Maps</a>
+        </div>
+        <div class="card coffee">
+          <p class="name">Bookworm of Edwards</p>
+          <p class="meta">4.7 · 392 reviews · 295 Main St, at the Riverwalk</p>
+          <p class="hours"><strong>8:00 AM – 6:00 PM</strong> Wednesday</p>
+          <p class="desc">Bookstore with a café: coffee, crepes, soup and sandwiches.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Bookworm+of+Edwards+CO">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="tag t-shop">Shop</span> Riverwalk boutiques, ~0.5 mi <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card shop">
+          <p class="name">Pinecones <span class="star">★</span></p>
+          <p class="meta">5.0 · 166 Main St #C-106, Riverwalk</p>
+          <p class="hours"><strong>10:00 AM – 5:00 PM</strong> Wednesday</p>
+          <p class="desc">Colorado mountain-lifestyle shop: women's clothing, gifts, jewelry.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Pinecones+Edwards+CO">Open in Maps</a>
+        </div>
+        <div class="card shop">
+          <p class="name">ERL + Co</p>
+          <p class="meta">5.0 · 105 Edwards Village Blvd E-105</p>
+          <p class="hours"><strong>11:00 AM – 5:00 PM</strong> Wednesday</p>
+          <p class="desc">Clothing, gifts and home decor.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=ERL+and+Co+Edwards+CO">Open in Maps</a>
+        </div>
+        <div class="card shop">
+          <p class="name">Bookworm of Edwards</p>
+          <p class="meta">4.7 · 295 Main St · same stop as the café</p>
+          <p class="desc">Independent bookstore.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Bookworm+of+Edwards+CO">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>On the way · Vail Pass summit</h2>
+    <p class="tz">10,600 ft · between Edwards and Frisco · high near −2°</p>
+    <div class="card sight">
+      <p class="name">Vail Pass Rest Area</p>
+      <p class="meta">4.5 · 123 reviews · at the top of the pass</p>
+      <p class="desc">Clean restrooms and big views from the summit. Reviewers say it's a lifesaver in winter weather. Keep the dog's time outside short at this temperature.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Vail+Pass+Rest+Area+CO">Open in Maps</a>
+    </div>
+  </div>
+
+  <div class="town">
+    <h2>4 · Frisco, CO</h2>
+    <p class="tz">Est. ~12:30 PM · 11 min charge · after Vail Pass · 6°, gusts to 38</p>
+
+    <div class="callout">
+      <span class="label">The plan's charger isn't in town</span>
+      "Frisco – Frontage Rd" is at 50 Frontage Rd, at the Copper Mountain exit, about 5 miles before downtown Frisco. For lunch on Main St, swap to the Summit Blvd charger below.
+    </div>
+
+    <div class="card charger">
+      <p class="name">Frisco Supercharger, Frontage Rd (Copper)</p>
+      <p class="meta">Planned stop · 50 Frontage Rd, at Camp Hale Coffee · 8 stalls, 325 kW · 4.5</p>
+      <p class="desc">Camp Hale Coffee is at the site (5.0, 3 reviews): coffee, sandwiches, clean bathrooms. Reviewers say it can get busy.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+50+Frontage+Rd+Frisco+CO">Open in Maps</a>
+    </div>
+
+    <details>
+      <summary><span class="tag t-shop">Shop</span> Near the planned charger, ~0.9 mi <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card shop">
+          <p class="name">Copper Mountain Mercantile</p>
+          <p class="meta">5.0 · 194 Copper Cir, Copper Mountain village</p>
+          <p class="hours"><strong>9:00 AM – 8:00 PM</strong> daily</p>
+          <p class="desc">Women-owned, curated by locals. Souvenirs, gifts and its own clothing line.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Copper+Mountain+Mercantile+CO">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary><span class="tag t-note">Swap</span> Charge in town and eat on Main St <span class="chev">›</span></summary>
+      <div class="body">
+        <div class="card charger">
+          <p class="name">Frisco Supercharger, Summit Blvd</p>
+          <p class="meta">1202 N Summit Blvd · 12 stalls, 325 kW · 4.6</p>
+          <p class="desc">Right off I‑70, usually no wait. About a mile from Main St.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tesla+Supercharger+1202+N+Summit+Blvd+Frisco+CO">Open in Maps</a>
+        </div>
+        <div class="card food">
+          <p class="name">The Lost Cajun <span class="star">★</span></p>
+          <p class="meta">4.4 · 1,322 reviews · 204 E Main St</p>
+          <p class="hours"><strong>11:00 AM – 8:00 PM</strong> Wednesday (closed Tuesdays)</p>
+          <p class="desc">Gumbo, po'boys, beignets, plus free samples. Fast service. Reviewers say dogs are welcome inside and out, which helps at 6°.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=The+Lost+Cajun+Frisco+CO">Open in Maps</a>
+        </div>
+        <div class="card food">
+          <p class="name">Bread+Salt</p>
+          <p class="meta">4.5 · 1,499 reviews · 401 E Main St</p>
+          <p class="hours"><strong>7:00 AM – 2:00 PM</strong> daily</p>
+          <p class="desc">Breakfast and lunch bistro. Good coffee. Takeout available.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Bread+and+Salt+Frisco+CO">Open in Maps</a>
+        </div>
+        <div class="card food">
+          <p class="name">Eclectic Kitchen and Bar</p>
+          <p class="meta">4.7 · 517 reviews · 304 E Main St</p>
+          <p class="hours"><strong>11:00 AM – 9:00 PM</strong> Wednesday</p>
+          <p class="desc">Detroit-style pizza, fish and chips. Fireplace.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Eclectic+Kitchen+and+Bar+Frisco+CO">Open in Maps</a>
+        </div>
+        <div class="card dog">
+          <p class="name">Frisco Historic Park</p>
+          <p class="meta">4.8 · 920 reviews · 120 E Main St · free</p>
+          <p class="hours"><strong>10:00 AM – 5:00 PM</strong> Wednesday</p>
+          <p class="desc">Restored 1800s buildings off Main St. Reviewers mention walking dogs here and say it's easy to walk even in fresh snow.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Frisco+Historic+Park+and+Museum+Frisco+CO">Open in Maps</a>
+        </div>
+        <div class="card shop">
+          <p class="name">Frisco Trading Post <span class="star">★</span></p>
+          <p class="meta">4.8 · 299 E Main St</p>
+          <p class="hours"><strong>10:00 AM – 7:00 PM</strong> daily</p>
+          <p class="desc">Locally owned. Colorado gifts and apparel, many made in town.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Frisco+Trading+Post+Frisco+CO">Open in Maps</a>
+        </div>
+        <div class="card shop">
+          <p class="name">Stay Sunny Frisco</p>
+          <p class="meta">4.8 · 301 E Main St · next door</p>
+          <p class="hours"><strong>10:00 AM – 6:00 PM</strong> Wednesday</p>
+          <p class="desc">Women-owned gift shop with things for babies and pets. Reviewers mention a table for building your own Christmas ornament.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Stay+Sunny+Frisco+CO">Open in Maps</a>
+        </div>
+        <div class="card shop">
+          <p class="name">Frisco Art Collective</p>
+          <p class="meta">4.5 · 279 E Main St</p>
+          <p class="hours"><strong>10:00 AM – 5:00 PM</strong> Wednesday</p>
+          <p class="desc">Handmade Colorado art and gifts by local artists, including cutting boards.</p>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Frisco+Art+Collective+Frisco+CO">Open in Maps</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="town">
+    <h2>On the way · Frisco to Denver</h2>
+    <p class="tz">Views from the road, plus one quick pull-off</p>
+    <div class="skip"><b>From the road:</b> Dillon Reservoir runs alongside I‑70 just east of Frisco. After the Eisenhower Tunnel, the view opens up over the peaks on the east side. No stop needed for either.</div>
+    <div class="card sight">
+      <p class="name">Buffalo Overlook, I‑70 Exit 254 <span class="star">★</span></p>
+      <p class="meta">4.5 · 705 reviews · Genesee Park · open 1 hr before sunrise to 1 hr after sunset</p>
+      <p class="desc">Denver's bison herd, viewed from a pull-off at the exit. In winter the herd is usually on the south side of the interstate. They aren't always visible, so check both the upper and lower viewing areas.</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Buffalo+Overlook+I-70+Exit+254+Golden+CO">Open in Maps</a>
+    </div>
+  </div>
+
+  <div class="town">
+    <h2>Erie, CO 80516</h2>
+    <p class="tz">Est. ~2:15 PM with 20% · Wed 28°, mostly sunny · Thu &amp; Christmas Day sunny</p>
+    <div class="card">
+      <p class="name">Arrive</p>
+      <a class="map" href="https://www.google.com/maps/search/?api=1&query=Erie+CO+80516">Open in Maps</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= DOGS ================= -->
+<section class="panel" id="dogs">
+
+  <div class="callout">
+    <span class="label">This trip</span>
+    Expect cold, wind and dark. Day 1 has one real daylight walk (Washington), and everything after Beaver is dark. Day 2 has good walks at Green River, Fruita and Frisco.
+  </div>
+
+  <div class="day">Day 1 · Tuesday</div>
+
+  <div class="skip"><b>Barstow 9:07 and Baker 10:10:</b> short stops, relief breaks only.</div>
+
+  <div class="card dog">
+    <p class="name">Craig Ranch Regional Park</p>
+    <p class="meta">North Las Vegas · 4.6 · ~1.9 mi from the Craig Rd swap charger</p>
+    <p class="hours"><strong>5:00 AM – 11:00 PM</strong></p>
+    <p class="desc">Large lawns and paths. Requires swapping chargers.</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Craig+Ranch+Regional+Park+North+Las+Vegas+NV">Open in Maps</a>
+  </div>
+
+  <div class="card dog">
+    <p class="name">Nisson Park <span class="star">★</span></p>
+    <p class="meta">Washington, UT · 4.5 · 0.7 mi from the planned charger · ~3:05 PM</p>
+    <p class="hours"><strong>6:00 AM – 10:00 PM</strong></p>
+    <p class="desc">Shade, a stream, an open field. Dogs allowed. The main walk of Day 1.</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Nisson+Park+Washington+UT">Open in Maps</a>
+  </div>
+
+  <div class="skip"><b>Beaver 4:50:</b> dusk, at the charger. <b>Richfield 5:54:</b> dark. Parks are closed or don't allow dogs, so use the lot.</div>
+
+  <div class="card dog">
+    <p class="name">River trail at the museum charger</p>
+    <p class="meta">Green River, UT · 1765 E Main St · ~8:04 PM</p>
+    <p class="desc">Charger reviewers describe a park and river trail beside the stalls. A short one tonight, since it'll be cold.</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=John+Wesley+Powell+River+History+Museum+Green+River+UT">Open in Maps</a>
+  </div>
+
+  <div class="day">Day 2 · Wednesday</div>
+
+  <div class="card dog">
+    <p class="name">Green River State Park <span class="star">★</span></p>
+    <p class="meta">Green River, UT · 4.3 · $7 entry</p>
+    <p class="hours"><strong>6:00 AM – 10:00 PM</strong></p>
+    <p class="desc">Grass and big trees on the river.</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Green+River+State+Park+Green+River+UT">Open in Maps</a>
+  </div>
+
+  <div class="card dog">
+    <p class="name">Colorado Riverfront Trail, Fruita Trailhead</p>
+    <p class="meta">Fruita, CO · 4.4 · 0.2 mi from the IONNA charger</p>
+    <p class="desc">Paved trail, dogs allowed. Connects to Colorado River State Park.</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Colorado+Riverfront+Trail+Fruita+Trailhead">Open in Maps</a>
+  </div>
+
+  <div class="card dog">
+    <p class="name">Grizzly Creek Rest Area</p>
+    <p class="meta">Glenwood Canyon, I‑70 · no charger · 4.8 · open 24 hours</p>
+    <p class="desc">Paved river path through the rest area. Between Parachute and Edwards.</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Grizzly+Creek+Rest+Area+Glenwood+Springs+CO">Open in Maps</a>
+  </div>
+
+  <div class="card dog">
+    <p class="name">Riverwalk at Edwards</p>
+    <p class="meta">Edwards, CO · 4.6 · ~0.5 mi from the charger</p>
+    <p class="desc">Plaza with a riverside path. Dog rules not stated.</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Riverwalk+at+Edwards+CO">Open in Maps</a>
+  </div>
+
+  <div class="card dog">
+    <p class="name">Frisco Historic Park</p>
+    <p class="meta">Frisco, CO · 4.8 · Main St · with the Summit Blvd swap</p>
+    <p class="hours"><strong>10:00 AM – 5:00 PM</strong></p>
+    <p class="desc">Reviewers mention walking dogs here.</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Frisco+Historic+Park+and+Museum+Frisco+CO">Open in Maps</a>
+  </div>
+
+  <details>
+    <summary><span class="tag t-dog">Off-leash</span> Dog parks <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="card dog">
+        <p class="name">Parachute Dog Park</p>
+        <p class="meta">Parachute, CO · 4.0 · 1.7 mi from the charger · at a rest stop</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&query=Parachute+Dog+Park+Parachute+CO">Open in Maps</a>
+      </div>
+    </div>
+  </details>
+
+  <div class="skip"><b>Left out on purpose:</b> parks near the Lake Mead charger (safety complaints in reviews). Richfield Lion's Park (no-pets sign). Centennial Park in Richfield (closed at dusk, before you arrive).</div>
+
+</section>
+
+<!-- ================= FOOD ================= -->
+<section class="panel" id="food">
+
+  <div class="callout">
+    <span class="label">Quick and convenient</span>
+    Christmas week: several places below have shorter hours or close Dec 24–25. None of that affects Tue or Wed.
+  </div>
+
+  <div class="day">Day 1 · Tuesday</div>
+
+  <div class="card coffee">
+    <p class="name">Crave Kaffee Haus</p>
+    <p class="meta">Barstow · 4.6 · ~1.8 mi from the charger</p>
+    <p class="hours"><strong>7:00 AM – 2:00 PM</strong></p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Crave+Kaffee+Haus+Barstow+CA">Open in Maps</a>
+  </div>
+
+  <div class="skip"><b>North Las Vegas, 11:52:</b> no independent food researched at either charger. Washington is the better meal stop.</div>
+
+  <div class="card food">
+    <p class="name">Cupbop <span class="star">★</span></p>
+    <p class="meta">Washington, UT · 4.8 · 0.2 mi from the charger</p>
+    <p class="hours"><strong>10:30 AM – 9:00 PM</strong></p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Cupbop+875+W+Red+Cliffs+Dr+Washington+UT">Open in Maps</a>
+  </div>
+
+  <div class="card food">
+    <p class="name">Costa Vida</p>
+    <p class="meta">Washington, UT · 4.1 · in front of the charger · dog patio</p>
+    <p class="hours"><strong>10:30 AM – 9:00 PM</strong></p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Costa+Vida+944+W+Red+Cliffs+Dr+Washington+UT">Open in Maps</a>
+  </div>
+
+  <div class="card coffee">
+    <p class="name">Beans &amp; Brews</p>
+    <p class="meta">Beaver, UT · 4.4 · at the charger</p>
+    <p class="hours"><strong>6:00 AM – 6:00 PM</strong></p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Beans+and+Brews+1816+S+525+W+Beaver+UT">Open in Maps</a>
+  </div>
+
+  <div class="skip"><b>Richfield, 5:54:</b> Wendy's at the charger (until midnight). Arby's on N Main (until midnight).</div>
+
+  <div class="card food">
+    <p class="name">Tamarisk Restaurant <span class="star">★</span></p>
+    <p class="meta">Green River, UT · 4.5 · across from the museum charger · takeout</p>
+    <p class="hours"><strong>7:00 AM – 9:00 PM</strong></p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tamarisk+Restaurant+Green+River+UT">Open in Maps</a>
+  </div>
+
+  <div class="day">Day 2 · Wednesday</div>
+
+  <div class="card coffee">
+    <p class="name">Green River Coffee Co</p>
+    <p class="meta">Green River, UT · 4.1 · roasts in-house · dog-friendly</p>
+    <p class="flag">Hours not listed. Call (435) 564-3411.</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Green+River+Coffee+Co+Green+River+UT">Open in Maps</a>
+  </div>
+
+  <div class="card coffee">
+    <p class="name">Aspen Street Coffee <span class="star">★</span></p>
+    <p class="meta">Fruita, CO · 4.6 · ~0.6 mi from IONNA · dog patio</p>
+    <p class="hours"><strong>7:00 AM – 2:00 PM</strong></p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Aspen+Street+Coffee+Fruita+CO">Open in Maps</a>
+  </div>
+
+  <div class="card coffee">
+    <p class="name">Hovey &amp; Harrison <span class="star">★</span></p>
+    <p class="meta">Edwards, CO · 4.6 · ~0.5 mi from the charger</p>
+    <p class="hours"><strong>8:00 AM – 3:00 PM</strong></p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Hovey+and+Harrison+Edwards+CO">Open in Maps</a>
+  </div>
+
+  <div class="card coffee">
+    <p class="name">Camp Hale Coffee</p>
+    <p class="meta">Copper / Frisco Frontage Rd · at the planned charger · 3 reviews</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Camp+Hale+Coffee+50+Frontage+Rd+Frisco+CO">Open in Maps</a>
+  </div>
+
+  <div class="card food">
+    <p class="name">The Lost Cajun</p>
+    <p class="meta">Frisco, CO · 4.4 · Main St · dogs inside per reviewers</p>
+    <p class="hours"><strong>11:00 AM – 8:00 PM</strong></p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=The+Lost+Cajun+Frisco+CO">Open in Maps</a>
+  </div>
+
+  <div class="card food">
+    <p class="name">Bread+Salt</p>
+    <p class="meta">Frisco, CO · 4.5 · Main St</p>
+    <p class="hours"><strong>7:00 AM – 2:00 PM</strong></p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Bread+and+Salt+Frisco+CO">Open in Maps</a>
+  </div>
+
+  <div class="card coffee closed">
+    <p class="name">Closed or off your schedule</p>
+    <p class="hours">Korea Picnic (Washington, closed 3–4:30 PM Tue) · Ernie's French Bakery (St. George, closed Tue) · Centennial-area spots in Richfield (dark) · Greco's Pastaria (Frisco, opens 4 PM weekdays)</p>
+  </div>
+
+</section>
+
+<!-- ================= OVERNIGHT ================= -->
+<section class="panel" id="sleep">
+
+  <div class="callout">
+    <span class="label">Green River planned, two backups</span>
+    Rooms not checked for availability or price. Pet policies are marked as reported by reviewers or not verified. Call before booking and ask about the pet fee.
+  </div>
+
+  <div class="day">Planned · Green River, UT · 686 mi</div>
+
+  <div class="card hotel">
+    <p class="name">First Choice Inn at the Swell <span class="star">★</span></p>
+    <p class="meta">4.4 · 1,637 reviews · 1845 E Main St</p>
+    <p class="desc">Next to the museum Supercharger and Tamarisk. Reviewers call it very pet-friendly, with a gated grassy area out back. Indoor pool, free breakfast, front desk open 24 hours.</p>
+    <p class="hours">Pets: <strong>reported by multiple reviewers</strong> · (435) 564-4439</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=First+Choice+Inn+at+the+Swell+Green+River+UT">Open in Maps</a>
+  </div>
+
+  <div class="card hotel">
+    <p class="name">Super 8 by Wyndham Green River</p>
+    <p class="meta">3.8 · 1,340 reviews · 1248 E Main St</p>
+    <p class="desc">Designated pet rooms and a dog relief area with bags. Near the 1185 E Main charger.</p>
+    <p class="hours">Pets: <strong>reported by reviewers</strong> · (435) 363-0055</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Super+8+Green+River+UT">Open in Maps</a>
+  </div>
+
+  <div class="card hotel">
+    <p class="name">Holiday Inn Express &amp; Suites Green River</p>
+    <p class="meta">4.6 · 784 reviews · 1050 W Main St · west end, ~2 mi from the chargers</p>
+    <p class="flag">Pet feedback is mixed. Reviewers were confused about where dogs are allowed to go.</p>
+    <p class="hours">Pets: <strong>listed, unclear</strong> · (435) 564-8444</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Holiday+Inn+Express+Green+River+UT">Open in Maps</a>
+  </div>
+
+  <details>
+    <summary><span class="tag t-hotel">More</span> Budget options that take dogs <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="skip">
+        <b>Motel 6</b> (3.5, 1860 E Main): no pet fee per reviewers. <b>Americas Best Value Inn</b> (3.9, 2125 E Main): pet fee. <b>Budget Inn</b> (3.7, 150 E Main): reviewers say it's helpful with late arrivals and dogs. <b>Sleepy Hollow Motel</b> doesn't allow pets.
+      </div>
+    </div>
+  </details>
+
+  <div class="day">Backup · Richfield, UT · ~563 mi</div>
+
+  <div class="card hotel">
+    <p class="name">Fairfield by Marriott Richfield <span class="star">★</span></p>
+    <p class="meta">4.2 · 644 reviews · 990 W 1350 S</p>
+    <p class="desc">Next door to the south Supercharger. Reviewers say it takes dogs (pet fee), has a strong breakfast, and is very clean.</p>
+    <p class="hours">Pets: <strong>reported by reviewers</strong> · (435) 896-9191</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Fairfield+Inn+Richfield+UT">Open in Maps</a>
+  </div>
+
+  <div class="card hotel">
+    <p class="name">Best Western Richfield Inn</p>
+    <p class="meta">4.0 · 1,184 reviews · 1275 N Main St · north end</p>
+    <p class="desc">Pet rooms, and reviewers call the pet fee reasonable. Near Centennial Park for a morning walk.</p>
+    <p class="hours">Pets: <strong>reported by reviewers</strong> · (435) 893-0100</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Best+Western+Richfield+Inn+UT">Open in Maps</a>
+  </div>
+
+  <div class="card hotel">
+    <p class="name">Super 8 by Wyndham Richfield</p>
+    <p class="meta">4.2 · 754 reviews · 1377 N Main St</p>
+    <p class="desc">Reviewers call it very dog-friendly. Free breakfast.</p>
+    <p class="hours">Pets: <strong>reported by reviewers</strong> · (435) 896-9204</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Super+8+Richfield+UT">Open in Maps</a>
+  </div>
+
+  <div class="day">Backup · Salina, UT · ~20 mi past Richfield</div>
+
+  <div class="skip"><b>The last town before the 100+ mile stretch with no services.</b> No charger is planned here. Richfield charges you to 84%, which is enough.</div>
+
+  <div class="card hotel">
+    <p class="name">High Desert Inn <span class="star">★</span></p>
+    <p class="meta">4.8 · 269 reviews · 60 N State St</p>
+    <p class="desc">Family-run. Reviewers say it's very clean, with in-room fireplaces. They take dogs for a modest fee, and part of it goes to the local humane society.</p>
+    <p class="hours">Pets: <strong>reported by reviewers</strong> · (435) 529-2120</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=High+Desert+Inn+Salina+UT">Open in Maps</a>
+  </div>
+
+  <div class="card hotel">
+    <p class="name">The Ranch Motel</p>
+    <p class="meta">4.6 · 197 reviews · 80 N State St</p>
+    <p class="desc">Small, owner-run, spotless per reviewers. Pet rooms are limited, so call ahead.</p>
+    <p class="hours">Pets: <strong>call ahead</strong> · (435) 529-7789</p>
+    <a class="map" href="https://www.google.com/maps/search/?api=1&query=The+Ranch+Motel+Salina+UT">Open in Maps</a>
+  </div>
+
+  <details>
+    <summary><span class="tag t-hotel">More</span> At the I‑70 exit <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="skip">
+        <b>Quality Inn &amp; Suites</b> (3.6, 1400 S State St): pet deposit, hot breakfast. <b>Econo Lodge</b> (3.5, 1225 S State St): dogs for a small fee. <b>Super 8 Salina</b> (4.4, 375 E 1620 S): pet policy not verified.
+      </div>
+      <div class="skip"><b>Morning walk:</b> Salina City Park (4.7, 1500 Old Hwy 10), dogs allowed.</div>
+    </div>
+  </details>
+
+</section>
+
+
+<!-- ================= STRETCH ================= -->
+<section class="panel" id="stretch">
+
+  <div class="callout">
+    <span class="label">Read this parked, not while driving</span>
+    Only the "while driving" cards are meant for behind the wheel. Everything else is for charging stops. Charging every 1–2 hours already gives you a built-in rhythm for breaks.
+  </div>
+
+  <div class="heat">
+    <span class="label">Weights stay off while driving</span>
+    <p>Put ankle and wrist weights on at the stop and take them off before you get back in. Ankle weights change how your feet move on the pedals, and wrist weights change your steering.</p>
+  </div>
+
+  <details open>
+    <summary><span class="tag t-seat">Setup</span> Seat, once before you leave <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="card seat">
+        <p class="name">Hips level with or just above knees</p>
+        <p class="desc">Raise the seat until you look slightly down at the wheel. Knees bent 20–30°, never locked straight.</p>
+      </div>
+      <div class="card seat">
+        <p class="name">Tailbone all the way back</p>
+        <p class="desc">Scoot all the way back into the seat before adjusting anything else. No gap between your low back and the seat back.</p>
+      </div>
+      <div class="card seat">
+        <p class="name">Recline to 100–110°</p>
+        <p class="desc">A slight recline, not bolt upright.</p>
+      </div>
+      <div class="card seat">
+        <p class="name">Lumbar support at belt line</p>
+        <p class="desc">Fill the low-back curve with built-in support or a rolled towel.</p>
+      </div>
+      <div class="card seat">
+        <p class="name">Wheel 10–12" from chest, hands at 9 &amp; 3</p>
+        <p class="desc">Elbows softly bent. Set the mirrors after the seat. If you have to lean to see them, your posture has already slipped.</p>
+      </div>
+      <div class="skip"><b>Knee note:</b> leave a two-finger gap between the front of the seat and the back of your knee.</div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="tag t-move">Moves</span> While driving <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="card move">
+        <p class="name">Pelvic tilts</p>
+        <p class="desc">Rock your hips forward and back in the seat, slow and small.</p>
+        <span class="dose">10 reps</span>
+      </div>
+      <div class="card move">
+        <p class="name">Glute squeezes</p>
+        <p class="desc">Squeeze and hold.</p>
+        <span class="dose">Hold 5 sec × 10</span>
+      </div>
+      <div class="card move">
+        <p class="name">Shoulder blade squeezes</p>
+        <p class="desc">Pull your shoulder blades together and down.</p>
+        <span class="dose">8 reps</span>
+      </div>
+      <div class="card move">
+        <p class="name">4–6 breathing</p>
+        <p class="desc">Inhale for 4 counts, exhale for 6.</p>
+        <span class="dose">A few rounds</span>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="tag t-weights">Weights</span> Ankle weights, at the car <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="skip"><b>Light is enough:</b> 1–3 lb per ankle. Hold the car or the open door for balance. Move slowly in both directions, and stop short of any pinching or joint pain.</div>
+      <div class="card weights">
+        <p class="name">Standing marches</p>
+        <p class="desc">Hold the car. Lift one knee toward hip height, lower slowly, then switch. Wakes up the hip flexors that stiffen from sitting.</p>
+        <span class="dose">10 each side</span>
+      </div>
+      <div class="card weights">
+        <p class="name">Side leg raises</p>
+        <p class="desc">Stand tall, toes facing forward. Lift one leg out to the side about a foot, keeping your trunk still, then lower slowly. Works the outer hip and glute.</p>
+        <span class="dose">10–12 each side</span>
+      </div>
+      <div class="card weights">
+        <p class="name">Back leg kicks</p>
+        <p class="desc">Hinge forward slightly, both hands on the car. Push one straight leg back a few inches with a squeezed glute. Don't arch your low back.</p>
+        <span class="dose">10–12 each side</span>
+      </div>
+      <div class="card weights">
+        <p class="name">Standing hamstring curls</p>
+        <p class="desc">Knees side by side. Bend one knee to bring the heel toward your seat, then lower slowly.</p>
+        <span class="dose">10–12 each side</span>
+      </div>
+      <div class="card weights">
+        <p class="name">Seated knee extensions</p>
+        <p class="desc">Sit on the seat edge with the door open, feet on the ground. Straighten one knee until the leg is nearly level, hold briefly, and lower. Don't snap it locked.</p>
+        <span class="dose">10 each side · 2 sec hold</span>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="tag t-weights">Weights</span> Wrist weights, at the car <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="skip"><b>Light is enough:</b> 1–2 lb per wrist. Elbows soft, shoulders down away from your ears, slow on the way down.</div>
+      <div class="card weights">
+        <p class="name">Bent-over rows</p>
+        <p class="desc">One hand on the car, flat back, the other arm hanging. Pull your elbow back toward your hip and squeeze the shoulder blade. This is the most direct fix for a driving slump.</p>
+        <span class="dose">10–12 each side</span>
+      </div>
+      <div class="card weights">
+        <p class="name">Reverse flys</p>
+        <p class="desc">Hinge forward slightly, arms hanging. Open both arms out to the sides to shoulder height, pinching your shoulder blades together, then lower slowly.</p>
+        <span class="dose">10 reps</span>
+      </div>
+      <div class="card weights">
+        <p class="name">Lateral raises</p>
+        <p class="desc">Arms at your sides, lift out to shoulder height, no higher, and lower slowly.</p>
+        <span class="dose">10 reps</span>
+      </div>
+      <div class="card weights">
+        <p class="name">Bicep curls</p>
+        <p class="desc">Elbows pinned at your sides. Curl up, then lower over 3 counts.</p>
+        <span class="dose">12 reps</span>
+      </div>
+      <div class="card weights">
+        <p class="name">Wall or car push-off</p>
+        <p class="desc">Hands on the car roof edge or a wall at chest height, body straight. Lower your chest toward it and press back. Keep the weights on for a little extra load.</p>
+        <span class="dose">10 reps</span>
+      </div>
+      <div class="skip"><b>Rhythm:</b> alternate an ankle set and a wrist set. Pick 3–4 moves per stop rather than doing all of them every time.</div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="tag t-stretch">Stretch</span> At every stop, 5–10 min <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="card stretch">
+        <p class="name">Standing back extension</p>
+        <p class="desc">Hands on your low back. Gently lean back and look up a few inches.</p>
+        <span class="dose">Hold 3–5 sec × 5</span>
+      </div>
+      <div class="card stretch">
+        <p class="name">Hip flexor stretch, door-assisted</p>
+        <p class="desc">Hold the open car door and step one foot back into a soft standing lunge, back knee gently bent. Tuck your tailbone under to feel it in the front of the hip.</p>
+        <span class="dose">Hold 20–30 sec each side</span>
+      </div>
+      <div class="card stretch">
+        <p class="name">Seated figure-4</p>
+        <p class="desc">Sit on the seat edge. Cross one ankle over the opposite knee and hinge forward slightly.</p>
+        <span class="dose">Hold 20–30 sec each side</span>
+      </div>
+      <div class="card stretch">
+        <p class="name">Hamstring stretch, heel on sill</p>
+        <p class="desc">Heel on the door sill, knee soft. Hinge forward from the hips with a flat back.</p>
+        <span class="dose">Hold 20–30 sec each side</span>
+      </div>
+      <div class="card stretch">
+        <p class="name">Calf raises</p>
+        <p class="desc">Hand on the car for balance. Rise onto the balls of both feet, then lower slowly.</p>
+        <span class="dose">10–12 slow reps</span>
+      </div>
+      <div class="card stretch">
+        <p class="name">Walk it out</p>
+        <p class="desc">Pair it with the dog's walk.</p>
+        <span class="dose">5–10 min, every stop</span>
+      </div>
+      <div class="skip"><b>Joint rule:</b> never force a stretch to a locked-straight knee or a deep bent-knee position. Mild pulling is fine. Sharp, pinching, or swelling-type pain means back off.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tag t-massage">Massage</span> Self-massage, no gear <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="card massage">
+        <p class="name">Glute release against the car</p>
+        <p class="desc">Back up to the car with a fist behind one glute. Lean your weight into it and make small circles.</p>
+        <span class="dose">30–45 sec each side</span>
+      </div>
+      <div class="card massage">
+        <p class="name">Low-back release, standing</p>
+        <p class="desc">Two soft fists on either side of the spine, just above the hip bones, never on the spine itself. Lean back into them.</p>
+        <span class="dose">30–60 sec</span>
+      </div>
+      <div class="card massage">
+        <p class="name">Foot knead, seated</p>
+        <p class="desc">Ankle over the opposite knee. Thumbs knead the arch and the ball of the foot.</p>
+        <span class="dose">1 min each foot</span>
+      </div>
+      <div class="card massage">
+        <p class="name">Neck &amp; trap squeeze</p>
+        <p class="desc">Reach your opposite hand across and knead the muscle between neck and shoulder.</p>
+        <span class="dose">30 sec each side</span>
+      </div>
+      <div class="skip"><b>Pressure rule:</b> aim for muscle, never a joint or bone. Sharp, numb or tingly instead of achy means ease off.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="tag t-watch">Watch</span> Videos <span class="chev">›</span></summary>
+    <div class="body">
+      <div class="card">
+        <p class="name">Secrets to Driving Without Back, Neck, or Sciatic Pain</p>
+        <p class="meta">Bob &amp; Brad, Physical Therapists</p>
+        <a class="map" href="https://www.youtube.com/watch?v=YpnNvh5cpi8" target="_blank" rel="noopener">Watch</a>
+      </div>
+      <div class="card">
+        <p class="name">Stretches to Keep You Pain-Free During Long Drives</p>
+        <p class="meta">Airrosti: stretch routine for rest stops</p>
+        <a class="map" href="https://www.youtube.com/watch?v=haOUCTwFwbY" target="_blank" rel="noopener">Watch</a>
+      </div>
+      <div class="card">
+        <p class="name">5 Quick Stretches When You Do Lots of Driving</p>
+        <p class="meta">2-minute rest-stop routine</p>
+        <a class="map" href="https://www.youtube.com/watch?v=RQ4J12dNqKY" target="_blank" rel="noopener">Watch</a>
+      </div>
+    </div>
+  </details>
+
+  <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px;">General movement guidance, not a substitute for care from your own PT, especially with new numbness, tingling or swelling.</p>
+
+</section>
+
+</main>
+
+<footer>
+  Ratings, hours and review notes from Google Maps, pulled Dec 21. Weather from NWS point forecasts issued Dec 21. Day 1 times from your ABRP plan. Day 2 times are estimates.<br>Safe driving.
+</footer>
+
+<script>
+  var btns = document.querySelectorAll('nav button');
+  var panels = document.querySelectorAll('.panel');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){x.classList.remove('on');});
+      panels.forEach(function(p){p.classList.remove('on');});
+      b.classList.add('on');
+      document.getElementById(b.dataset.p).classList.add('on');
+      window.scrollTo(0,0);
+    });
+  });
+</script>
+
+</body>
+</html>
